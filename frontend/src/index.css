@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0D3B2E;
+    --color-accent: #00C896;
+    --color-surface: #f0f7f4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f7f4;
+    color: #0D3B2E;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-xl font-semibold text-sm 
+    hover:bg-primary-light transition-all duration-200 active:scale-95;
+  }
+  .btn-outline {
+    @apply border border-primary/20 text-primary px-6 py-3 rounded-xl font-semibold text-sm 
+    hover:bg-primary/5 transition-all duration-200;
+  }
+  .card {
+    @apply bg-white rounded-2xl p-5 shadow-sm border border-green-50;
+  }
+  .input-field {
+    @apply w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm 
+    text-primary placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent/30 
+    focus:border-accent/50 transition-all;
+  }
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium 
+    text-text-secondary hover:bg-surface hover:text-primary transition-all duration-150 cursor-pointer;
+  }
+  .nav-item.active {
+    @apply bg-primary/5 text-primary font-semibold;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c5ddd6; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #0D3B2E; }
+
+/* Animations */
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Circular progress */
+.circle-progress {
+  transition: stroke-dashoffset 0.8s ease-in-out;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

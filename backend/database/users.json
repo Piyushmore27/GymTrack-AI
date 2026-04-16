@@ -1,0 +1,122 @@
+[
+  {
+    "id": "0501cc26-2bdb-4153-9195-05b85b7e2030",
+    "name": "Kartik tiwari",
+    "email": "kartik@gmail.com",
+    "password": "$2a$10$SQ.mjdC.y4L05Ki0OPJGHeN18c5BS9MkR5J3T/YIwWmStjwEgxFUW",
+    "primaryObjective": "Endurance",
+    "level": 1,
+    "xp": 0,
+    "streak": 0,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-16T11:57:08.466Z",
+    "updatedAt": "2026-04-16T11:57:08.466Z"
+  },
+  {
+    "id": "c137c4bd-824c-4170-8e51-2577b81715c1",
+    "name": "Kartik Tiwari",
+    "email": "Kartik@gmail.com",
+    "password": "$2a$10$3j2DJbQrsCuu6azK7Wr1D.D0r.AUxBLm9.d90u3sSKn1cIt/ocXia",
+    "primaryObjective": "Endurance",
+    "level": 1,
+    "xp": 0,
+    "streak": 0,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-16T12:15:48.708Z",
+    "updatedAt": "2026-04-16T12:15:48.708Z"
+  },
+  {
+    "id": "a2ac08ad-9ce0-40f0-b32c-68938382c2be",
+    "name": "Vansh Katara",
+    "email": "Vansh@gmail.com",
+    "password": "$2a$10$HFXwcG.ESiKU5GSmFChm7.ZbgPCyriYP3sBsj5pOT8gmfk0Dojmyi",
+    "primaryObjective": "Endurance",
+    "level": 1,
+    "xp": 0,
+    "streak": 0,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-16T12:30:10.999Z",
+    "updatedAt": "2026-04-16T12:30:10.999Z"
+  },
+  {
+    "id": "e05f9b44-481e-4d21-9092-650ba0f5f93b",
+    "name": "Test User",
+    "email": "test@test.com",
+    "password": "$2a$10$RKyDdgB3yEiA8wHrQo432eWbnPmPiEuB8zI5yew6MRjG3NR.2D13W",
+    "primaryObjective": "Build Muscle",
+    "level": 1,
+    "xp": 0,
+    "streak": 0,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-16T12:45:09.167Z",
+    "updatedAt": "2026-04-16T12:45:09.170Z"
+  },
+  {
+    "id": "f81d1da7-03eb-417f-b3cd-8087717b289a",
+    "name": "Ajay Chauchan",
+    "email": "ajay@gmail.com",
+    "password": "$2a$10$gT2mnodDUhWEP/QKf37..uFroz11bEfmshQti4Gxy/s5jqKhZwGZ2",
+    "primaryObjective": "Endurance",
+    "level": 1,
+    "xp": 0,
+    "streak": 0,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-16T13:03:55.403Z",
+    "updatedAt": "2026-04-16T13:03:55.403Z"
+  }
+]
