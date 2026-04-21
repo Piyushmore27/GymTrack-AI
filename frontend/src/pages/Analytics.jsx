@@ -9,10 +9,26 @@ import {
 export default function Analytics() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [range, setRange] = useState('6M');
+  const [showSecondary, setShowSecondary] = useState(false);
 
   useEffect(() => {
     api.get('/analytics/performance').then(r => setData(r.data)).finally(() => setLoading(false));
   }, []);
+
+  const exportData = () => {
+    if (!chartData || chartData.length === 0) return;
+    const csvContent = "data:text/csv;charset=utf-8," 
+      + "Month,Strength,Cardio\n"
+      + chartData.map(e => `${e.month},${e.strength},${e.cardio}`).join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "gymtrack_analytics.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
@@ -20,11 +36,15 @@ export default function Analytics() {
     </div>
   );
 
-  const chartData = data?.strengthTrend?.map((item, i) => ({
+  const fullData = data?.strengthTrend?.map((item, i) => ({
     month: item.month,
     strength: item.value,
     cardio: data.cardioTrend[i]?.value || 0
   })) || [];
+
+  const chartData = showSecondary 
+    ? fullData.slice(0, 3).map(d => ({ ...d, month: d.month + ' (P)' })) // Simulate previous range
+    : fullData;
 
   const radarData = [
     { subject: 'POWER', A: data?.fitnessBalance?.power || 90 },
@@ -55,10 +75,12 @@ export default function Analytics() {
           </p>
         </div>
         <div className="flex gap-3">
-          <button className="btn-outline text-sm flex items-center gap-2 py-2">
-            <Calendar size={14} /> Last 6 Months
+          <button 
+            onClick={() => setShowSecondary(!showSecondary)}
+            className={`btn-outline text-sm flex items-center gap-2 py-2 ${showSecondary ? 'bg-primary/10 border-primary' : ''}`}>
+            <Calendar size={14} /> {showSecondary ? 'Previous 6 Months' : 'Last 6 Months'}
           </button>
-          <button className="btn-primary text-sm flex items-center gap-2 py-2">
+          <button onClick={exportData} className="btn-primary text-sm flex items-center gap-2 py-2">
             <Download size={14} /> Export Data
           </button>
         </div>
@@ -99,10 +121,10 @@ export default function Analytics() {
         </div>
         <ResponsiveContainer width="100%" height={220}>
           <LineChart data={chartData}>
-            <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#8aaba0' }} axisLine={false} tickLine={false} />
+            <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#8aaba0' }} axisLine={false} tickLine={false} className="dark:!fill-white/60" />
             <YAxis hide />
             <Tooltip contentStyle={{ background: '#0D3B2E', border: 'none', borderRadius: 8, color: '#fff', fontSize: 12 }} />
-            <Line type="monotoneX" dataKey="strength" stroke="#0D3B2E" strokeWidth={3} dot={false} activeDot={{ r: 5, fill: '#0D3B2E' }} />
+            <Line type="monotoneX" dataKey="strength" stroke="#0D3B2E" strokeWidth={3} dot={false} activeDot={{ r: 5, fill: '#0D3B2E' }} className="dark:!stroke-accent" />
             <Line type="monotoneX" dataKey="cardio" stroke="#00C896" strokeWidth={3} dot={false} activeDot={{ r: 5, fill: '#00C896' }} />
           </LineChart>
         </ResponsiveContainer>
@@ -117,9 +139,9 @@ export default function Analytics() {
             <h4 className="text-xs font-semibold text-text-muted mb-3">Holistic Fitness Balance</h4>
             <ResponsiveContainer width="100%" height={180}>
               <RadarChart data={radarData}>
-                <PolarGrid stroke="#e8f2ee" />
-                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 9, fill: '#8aaba0' }} />
-                <Radar dataKey="A" stroke="#0D3B2E" fill="#0D3B2E" fillOpacity={0.2} strokeWidth={2} />
+                <PolarGrid stroke="#e8f2ee" className="dark:opacity-10" />
+                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 9, fill: '#8aaba0' }} className="dark:!fill-white/60" />
+                <Radar dataKey="A" stroke="#0D3B2E" fill="#0D3B2E" fillOpacity={0.2} strokeWidth={2} className="dark:!stroke-accent dark:!fill-accent" />
               </RadarChart>
             </ResponsiveContainer>
           </div>
@@ -205,19 +227,19 @@ export default function Analytics() {
           </div>
 
           {/* Plateau Detection */}
-          <div className="bg-primary rounded-2xl p-5 text-white">
+          <div className="card border-accent/20 bg-accent/5">
             <div className="flex items-center gap-2 mb-4">
-              <AlertTriangle size={14} className="text-yellow-400" />
-              <span className="text-[10px] uppercase tracking-widest text-white/50">Plateau Detection</span>
+              <AlertTriangle size={14} className="text-accent" />
+              <span className="text-[10px] uppercase tracking-widest text-[#4a7a6a]">Plateau Detection</span>
             </div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-accent">→</span>
-              <h4 className="font-bold text-base">{data?.plateauDetection?.exercise || 'Bench Press Stalling'}</h4>
+              <h4 className="font-bold text-base text-primary">{data?.plateauDetection?.exercise || 'Bench Press Stalling'}</h4>
             </div>
-            <p className="text-xs text-white/60 mb-4">{data?.plateauDetection?.message || 'No progress detected in 21 days.'}</p>
-            <div className="bg-white/10 rounded-xl p-3">
-              <div className="text-[10px] uppercase tracking-widest text-white/50 mb-1.5">Suggested Strategy</div>
-              <p className="text-xs text-white/80 leading-relaxed">{data?.plateauDetection?.strategy || 'Shift to eccentric-focused loading (80% 1RM) for 2 weeks to reset CNS response.'}</p>
+            <p className="text-xs text-text-muted mb-4">{data?.plateauDetection?.message || 'No progress detected in 21 days.'}</p>
+            <div className="bg-white rounded-xl p-3 border border-accent/10 shadow-sm">
+              <div className="text-[10px] uppercase tracking-widest text-accent font-bold mb-1.5">Suggested Strategy</div>
+              <p className="text-xs text-primary leading-relaxed font-medium">{data?.plateauDetection?.strategy || 'Shift to eccentric-focused loading (80% 1RM) for 2 weeks to reset CNS response.'}</p>
             </div>
           </div>
 

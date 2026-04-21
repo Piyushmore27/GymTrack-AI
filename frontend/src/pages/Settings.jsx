@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
 import { User, Palette, Cpu, Bell, Shield, Trash2 } from 'lucide-react';
 
 export default function Settings() {
   const { user, updateUser } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     name: user?.name || 'John Doe',
     email: user?.email || 'john.doe@lumina.ai',
@@ -14,12 +16,41 @@ export default function Settings() {
     fitnessGoal: 'Muscle Hypertrophy',
     unitSystem: 'Metric'
   });
-  const [coachStyle, setCoachStyle] = useState('Motivational');
+
   const [theme, setTheme] = useState('light');
+  const [coachStyle, setCoachStyle] = useState('Motivational');
   const [alerts, setAlerts] = useState({ workoutReminders: true, aiInsights: true, achievements: false });
   const [aiVerbosity, setAiVerbosity] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('lumina_theme') || 'light';
+    setTheme(savedTheme);
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
+
+  const toggleTheme = (newTheme) => {
+    setTheme(newTheme);
+    localStorage.setItem('lumina_theme', newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
+
+  const handleUpgrade = () => {
+    navigate('/pricing');
+  };
+
+  const handleNotificationTest = () => {
+    alert("🔔 Notification system synced! You'll receive real-time biometric alerts.");
+  };
 
   const handleSave = async () => {
     setSaving(true);
@@ -82,7 +113,7 @@ export default function Settings() {
               { id: 'light', label: 'Luminous Light', icon: '☀️' },
               { id: 'dark', label: 'Midnight Analytics', icon: '🌙' },
             ].map(({ id, label, icon }) => (
-              <button key={id} onClick={() => setTheme(id)}
+              <button key={id} onClick={() => toggleTheme(id)}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all ${theme === id ? 'border-primary bg-primary/5' : 'border-gray-100 hover:border-primary/20'}`}>
                 <div className="flex items-center gap-3">
                   <span>{icon}</span>

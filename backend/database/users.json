@@ -118,5 +118,53 @@
     },
     "createdAt": "2026-04-16T13:03:55.403Z",
     "updatedAt": "2026-04-16T13:03:55.403Z"
+  },
+  {
+    "id": "cc337690-665a-4d22-8674-dd52cff5e12d",
+    "name": "piyush",
+    "email": "piyush@gmail.com",
+    "password": "$2a$10$cen2HVlJ2o2zlkmmt0jOO.W1Oae11n8h6UwP5ArQ7jymwZxMNbMUy",
+    "primaryObjective": "Endurance",
+    "level": 1,
+    "xp": 84,
+    "streak": 2,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-17T13:08:21.649Z",
+    "updatedAt": "2026-04-17T13:18:18.913Z"
+  },
+  {
+    "id": "aa6874a2-52f5-4213-af02-24f747151ab2",
+    "name": "Test User",
+    "email": "test@gmail.com",
+    "password": "$2a$10$vYIjxHPl50OKOJ4kRVGh7.sqQ05Q5c6TxrXgVirrv5wuvGQVQ8UJm",
+    "primaryObjective": "Endurance",
+    "level": 1,
+    "xp": 83,
+    "streak": 2,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-21T12:07:03.464Z",
+    "updatedAt": "2026-04-21T12:16:50.987Z"
   }
 ]

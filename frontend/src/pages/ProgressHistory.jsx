@@ -15,11 +15,11 @@ export function Progress() {
 
   return (
     <div className="space-y-6 animate-slide-up">
-      <h1 className="text-2xl font-bold text-primary font-display flex items-center gap-2">
+      <h1 className="text-2xl font-bold text-primary dark:text-white font-display flex items-center gap-2">
         <TrendingUp size={24} className="text-accent" /> Progress
       </h1>
       <div className="card">
-        <h3 className="font-bold text-primary font-display mb-4">Training Volume Over Sessions</h3>
+        <h3 className="font-bold text-primary dark:text-white font-display mb-4">Training Volume Over Sessions</h3>
         {chartData.length > 0 ? (
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={chartData}>
@@ -55,7 +55,7 @@ export function History() {
 
   return (
     <div className="space-y-5 animate-slide-up">
-      <h1 className="text-2xl font-bold text-primary font-display">Session History</h1>
+      <h1 className="text-2xl font-bold text-primary dark:text-white font-display">Session History</h1>
       {sessions.length === 0 ? (
         <div className="card flex flex-col items-center justify-center h-48 text-text-muted">
           <p className="text-sm">No sessions logged yet. Complete a workout to get started!</p>
@@ -68,11 +68,11 @@ export function History() {
                 {s.workoutName?.substring(0, 2).toUpperCase() || 'WK'}
               </div>
               <div className="flex-1">
-                <div className="font-semibold text-primary text-sm">{s.workoutName}</div>
+                <div className="font-semibold text-primary dark:text-white text-sm">{s.workoutName}</div>
                 <div className="text-xs text-text-muted">{new Date(s.date).toLocaleString()}</div>
               </div>
               <div className="text-right">
-                <div className="font-bold text-primary">{s.duration} min</div>
+                <div className="font-bold text-primary dark:text-white">{s.duration} min</div>
                 <div className="text-xs text-text-muted">{s.caloriesBurned} kcal</div>
               </div>
               <div className="text-right">

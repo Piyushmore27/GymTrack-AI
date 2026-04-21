@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
@@ -10,6 +11,7 @@ import DietPlanner from './pages/DietPlanner';
 import AICoach from './pages/AICoach';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
+import Pricing from './pages/Pricing';
 import { Progress, History } from './pages/ProgressHistory';
 
 function ProtectedRoute({ children }) {
@@ -32,6 +34,12 @@ function PublicRoute({ children }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    // Forcibly revert to light theme on load as per user request
+    document.documentElement.classList.remove('dark');
+    localStorage.setItem('lumina_theme', 'light');
+  }, []);
+
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -49,6 +57,7 @@ export default function App() {
             <Route path="history" element={<History />} />
             <Route path="profile" element={<Profile />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="pricing" element={<Pricing />} />
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>

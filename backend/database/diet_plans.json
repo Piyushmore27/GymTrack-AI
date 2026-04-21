@@ -1,1 +1,131 @@
-[]
+[
+  {
+    "id": "78fd2559-6bde-4255-8bcd-aad89ed49efd",
+    "userId": "cc337690-665a-4d22-8674-dd52cff5e12d",
+    "date": "2026-04-17",
+    "meals": {
+      "breakfast": {
+        "name": "Protein Oats with Berries",
+        "calories": 420,
+        "protein": 35,
+        "carbs": 55,
+        "fats": 8,
+        "time": "08:00 AM"
+      },
+      "lunch": {
+        "name": "Grilled Chicken Quinoa Salad",
+        "calories": 520,
+        "protein": 48,
+        "carbs": 42,
+        "fats": 12,
+        "time": "01:30 PM"
+      },
+      "dinner": {
+        "name": "Salmon with Roasted Asparagus",
+        "calories": 580,
+        "protein": 52,
+        "carbs": 22,
+        "fats": 28,
+        "time": "07:00 PM"
+      }
+    },
+    "hydration": {
+      "current": 2.4,
+      "goal": 3.5
+    },
+    "calorieGoal": 2800,
+    "logged": {
+      "breakfast": true,
+      "lunch": true,
+      "dinner": false
+    },
+    "createdAt": "2026-04-17T13:08:42.184Z",
+    "updatedAt": "2026-04-17T13:08:42.184Z"
+  },
+  {
+    "id": "08dd4d71-5124-46fb-ac51-c7db61418971",
+    "userId": "cc337690-665a-4d22-8674-dd52cff5e12d",
+    "date": "2026-04-21",
+    "meals": {
+      "breakfast": {
+        "name": "Protein Oats with Berries",
+        "calories": 420,
+        "protein": 35,
+        "carbs": 55,
+        "fats": 8,
+        "time": "08:00 AM"
+      },
+      "lunch": {
+        "name": "Turkey & Avocado Wrap",
+        "calories": 480,
+        "protein": 38,
+        "carbs": 45,
+        "fats": 14,
+        "time": "01:30 PM"
+      },
+      "dinner": {
+        "name": "Chicken & Sweet Potato",
+        "calories": 560,
+        "protein": 50,
+        "carbs": 48,
+        "fats": 14,
+        "time": "07:00 PM"
+      }
+    },
+    "hydration": {
+      "current": 2.4,
+      "goal": 3.5
+    },
+    "calorieGoal": 2800,
+    "logged": {
+      "breakfast": true,
+      "lunch": true,
+      "dinner": false
+    },
+    "createdAt": "2026-04-21T11:01:08.861Z",
+    "updatedAt": "2026-04-21T11:01:08.861Z"
+  },
+  {
+    "id": "ea436f56-70cf-451f-b496-dc9318d0a3ee",
+    "userId": "aa6874a2-52f5-4213-af02-24f747151ab2",
+    "date": "2026-04-21",
+    "meals": {
+      "breakfast": {
+        "name": "Protein Oats with Berries",
+        "calories": 420,
+        "protein": 35,
+        "carbs": 55,
+        "fats": 8,
+        "time": "08:00 AM"
+      },
+      "lunch": {
+        "name": "Turkey & Avocado Wrap",
+        "calories": 480,
+        "protein": 38,
+        "carbs": 45,
+        "fats": 14,
+        "time": "01:30 PM"
+      },
+      "dinner": {
+        "name": "Chicken & Sweet Potato",
+        "calories": 560,
+        "protein": 50,
+        "carbs": 48,
+        "fats": 14,
+        "time": "07:00 PM"
+      }
+    },
+    "hydration": {
+      "current": 2.4,
+      "goal": 3.5
+    },
+    "calorieGoal": 2800,
+    "logged": {
+      "breakfast": true,
+      "lunch": true,
+      "dinner": false
+    },
+    "createdAt": "2026-04-21T12:09:16.656Z",
+    "updatedAt": "2026-04-21T12:09:16.656Z"
+  }
+]
