@@ -27,16 +27,16 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-52 min-h-screen bg-white border-r border-green-50 flex flex-col fixed left-0 top-0 bottom-0 z-40">
+    <aside className="w-56 min-h-screen bg-white border-r border-green-50 flex flex-col fixed left-0 top-0 bottom-0 z-40 transition-all duration-300">
       {/* Logo */}
-      <div className="px-4 py-5 border-b border-green-50">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-            <Zap size={16} className="text-accent" />
+      <div className="px-4 py-6 border-b border-green-50">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+            <Zap size={20} className="text-accent" />
           </div>
           <div>
-            <div className="font-bold text-sm text-primary font-display">GymTrack AI</div>
-            <div className="text-[10px] text-text-muted uppercase tracking-wider">Lumina Analytics</div>
+            <h1 className="text-base font-bold text-primary font-display leading-tight">GymTrack AI</h1>
+            <p className="text-[10px] text-accent font-bold tracking-widest uppercase">Lumina Analytics</p>
           </div>
         </div>
       </div>
@@ -60,24 +60,24 @@ export default function Sidebar() {
       {/* User */}
       <div className="p-3 border-t border-green-50">
         {user?.tier !== 'Pro' && (
-          <div className="mb-3 bg-primary rounded-xl p-3 text-white">
-            <div className="text-xs font-semibold mb-1">Upgrade to Pro</div>
-            <div className="text-[10px] text-white/70 mb-2">Unlock full biometric analysis</div>
-            <button className="w-full bg-accent text-primary text-xs font-bold py-1.5 rounded-lg hover:bg-accent-light transition-colors">
+          <div className="mb-3 bg-primary/5 rounded-2xl p-4 border border-primary/10">
+            <div className="text-xs font-bold text-primary mb-1">Upgrade to Pro</div>
+            <div className="text-[10px] text-text-muted mb-3">Unlock full biometric analysis</div>
+            <button onClick={() => navigate('/pricing')} className="w-full btn-primary py-2 text-xs font-bold rounded-xl shadow-md">
               Upgrade Now
             </button>
           </div>
         )}
-        <div className="flex items-center gap-2 px-2 py-2">
-          <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold">
+        <div className="flex items-center gap-3 px-2 py-2">
+          <div className="w-9 h-9 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold ring-2 ring-accent/20">
             {user?.name?.substring(0, 2).toUpperCase() || 'JD'}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-semibold text-primary truncate">{user?.name || 'John Doe'}</div>
+            <div className="text-xs font-bold text-primary truncate">{user?.name || 'John Doe'}</div>
             <div className="text-[10px] text-text-muted">{user?.tier || 'Standard'} Member</div>
           </div>
-          <button onClick={handleLogout} className="text-text-muted hover:text-red-400 transition-colors">
-            <LogOut size={14} />
+          <button onClick={handleLogout} className="text-text-muted hover:text-red-400 transition-all">
+            <LogOut size={16} />
           </button>
         </div>
       </div>

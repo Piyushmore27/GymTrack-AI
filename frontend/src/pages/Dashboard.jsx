@@ -34,7 +34,7 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-primary font-display">Dashboard</h1>
+          <h1 className="text-2xl font-bold text-primary dark:text-white font-display">Dashboard</h1>
           <p className="text-text-muted text-sm mt-0.5">
             Ready for your morning session? 💪
           </p>
@@ -53,7 +53,7 @@ export default function Dashboard() {
               <span className="text-xs font-semibold text-text-muted uppercase tracking-wider">{label}</span>
               <Icon size={14} className={color} />
             </div>
-            <div className="text-2xl font-bold text-primary font-display">{value}</div>
+            <div className="text-2xl font-bold text-primary dark:text-white font-display">{value}</div>
             {sub && <div className="text-xs text-text-muted mt-1">{sub}</div>}
           </div>
         ))}
@@ -67,13 +67,12 @@ export default function Dashboard() {
           <div className="flex flex-col items-center">
             <div className="relative w-32 h-32 mb-4">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#e8f2ee" strokeWidth="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#e8f2ee" strokeWidth="8" className="dark:stroke-white/5" />
                 <circle cx="50" cy="50" r="42" fill="none" stroke="#0D3B2E" strokeWidth="8"
-                  strokeDasharray={`${2 * Math.PI * 42 * (data?.workoutIntensity || 72) / 100} 999`}
-                  className="circle-progress" strokeLinecap="round" />
+                  className="circle-progress dark:stroke-accent" strokeLinecap="round" />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-2xl font-bold text-primary font-display">{data?.workoutIntensity || 72}%</span>
+                <span className="text-2xl font-bold text-primary dark:text-white font-display">{data?.workoutIntensity || 72}%</span>
                 <span className="text-[10px] font-semibold text-text-muted uppercase">Hard Core</span>
               </div>
             </div>
@@ -99,7 +98,7 @@ export default function Dashboard() {
               <div key={label}>
                 <div className="flex justify-between text-xs mb-1.5">
                   <span className="text-text-muted font-medium uppercase tracking-wide text-[10px]">{label}</span>
-                  <span className="text-primary font-semibold">{value}%</span>
+                  <span className="text-primary dark:text-white font-semibold">{value}%</span>
                 </div>
                 <div className="w-full bg-surface rounded-full h-2">
                   <div className={`${color} h-2 rounded-full transition-all duration-700`} style={{ width: `${value}%` }} />
@@ -128,17 +127,17 @@ export default function Dashboard() {
       <div className="card">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h3 className="font-semibold text-primary font-display">Caloric Expenditure</h3>
+            <h3 className="font-semibold text-primary dark:text-white font-display">Caloric Expenditure</h3>
             <p className="text-xs text-text-muted mt-0.5">Real-time metabolic tracking (Daily)</p>
           </div>
           <div className="flex gap-6 text-sm">
             <div className="text-right">
               <div className="text-xs text-text-muted uppercase tracking-wider">Avg Daily</div>
-              <div className="font-bold text-primary">2,450 kcal</div>
+              <div className="font-bold text-primary dark:text-white">2,450 kcal</div>
             </div>
             <div className="text-right">
               <div className="text-xs text-text-muted uppercase tracking-wider">Peak</div>
-              <div className="font-bold text-primary">3,120 kcal</div>
+              <div className="font-bold text-primary dark:text-white">3,120 kcal</div>
             </div>
           </div>
         </div>
@@ -170,19 +169,19 @@ export default function Dashboard() {
             { type: 'goal', title: 'Weight goal reached in 14 days at current intensity.', detail: 'Based on your last 7 active sessions and current caloric deficit.' },
             { type: 'recovery', title: 'Early sleep recommended tonight. HRV is slightly low.', detail: 'A 20-minute stretching session will improve muscle elasticity.' }
           ]).map((insight, i) => (
-            <div key={i} className="bg-primary rounded-2xl p-5 text-white">
-              <div className="text-[10px] font-semibold uppercase tracking-widest text-white/50 mb-2">
+            <div key={i} className="card bg-accent/5 border-accent/20">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-accent mb-2">
                 {insight.type === 'goal' ? '🚀 Goal Progress' : '🌙 Recovery Advice'}
               </div>
-              <p className="text-sm font-semibold leading-snug mb-2">{insight.title}</p>
-              <p className="text-xs text-white/60 leading-relaxed">{insight.detail}</p>
+              <p className="text-sm font-bold leading-snug mb-2 text-primary">{insight.title}</p>
+              <p className="text-xs text-text-muted leading-relaxed">{insight.detail}</p>
             </div>
           ))}
         </div>
 
         {/* Burned Equivalents */}
         <div className="card">
-          <h3 className="font-semibold text-primary text-sm mb-4">Burned Equivalents</h3>
+          <h3 className="font-semibold text-primary dark:text-white text-sm mb-4">Burned Equivalents</h3>
           <div className="space-y-3">
             {[
               { icon: '🥗', label: '3 bowls of salad', sub: 'Metabolic Value' },
@@ -192,7 +191,7 @@ export default function Dashboard() {
               <div key={label} className="flex items-center gap-3 p-2 rounded-xl hover:bg-surface transition-colors">
                 <span className="text-xl">{icon}</span>
                 <div>
-                  <div className="text-xs font-semibold text-primary">{label}</div>
+                  <div className="text-xs font-semibold text-primary dark:text-white">{label}</div>
                   <div className="text-[10px] text-text-muted uppercase tracking-wider">{sub}</div>
                 </div>
               </div>

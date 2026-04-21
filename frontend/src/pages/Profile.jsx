@@ -1,9 +1,18 @@
 import { useAuth } from '../context/AuthContext';
-import { Edit2, Share2, Trophy, Sunrise, Rocket, Clock, Waves } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Edit2, Share2, Trophy, Sunrise, Rocket, Clock, Waves, Check } from 'lucide-react';
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer } from 'recharts';
 
 export default function Profile() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const [shared, setShared] = useState(false);
+
+  const handleShare = () => {
+    setShared(true);
+    setTimeout(() => setShared(false), 3000);
+  };
 
   const radarData = [
     { subject: 'STRENGTH', A: 94 }, { subject: 'CARDIO', A: 78 },
@@ -31,7 +40,7 @@ export default function Profile() {
                 {user?.name?.substring(0, 2).toUpperCase() || 'AW'}
               </span>
             </div>
-            <div className="absolute -bottom-2 -right-2 bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+            <div className="absolute -bottom-2 -right-2 bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow-lg">
               LVL {user?.level || 24}
             </div>
           </div>
@@ -58,11 +67,14 @@ export default function Profile() {
           </div>
 
           <div className="flex gap-3">
-            <button className="btn-outline text-sm flex items-center gap-2 py-2.5">
+            <button onClick={() => navigate('/settings')}
+              className="btn-outline text-sm flex items-center gap-2 py-2.5">
               <Edit2 size={14} /> Edit Profile
             </button>
-            <button className="btn-primary text-sm flex items-center gap-2 py-2.5">
-              <Share2 size={14} /> Share Stats
+            <button onClick={handleShare}
+              className={`btn-primary text-sm flex items-center gap-2 py-2.5 transition-all ${shared ? 'bg-accent' : ''}`}>
+              {shared ? <Check size={14} /> : <Share2 size={14} />}
+              {shared ? 'Link Copied!' : 'Share Stats'}
             </button>
           </div>
         </div>
@@ -98,8 +110,8 @@ export default function Profile() {
               { name: 'Bench Press', value: user?.personalBests?.benchPress || 142.5, trend: 'Stable', sub: 'Last updated: 1 week ago', positive: false },
               { name: 'Deadlift', value: user?.personalBests?.deadlift || 220, trend: '+10kg PR', sub: 'Last updated: 2 days ago', positive: true },
             ].map(({ name, value, trend, sub, positive }) => (
-              <div key={name} className="flex items-center gap-4 p-3 bg-surface rounded-xl hover:bg-green-50 transition-colors">
-                <div className="w-9 h-9 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-sm">💪</div>
+              <div key={name} className="flex items-center gap-4 p-3 bg-surface dark:bg-white/5 rounded-xl hover:bg-green-50 dark:hover:bg-white/10 transition-colors border border-transparent dark:border-white/5">
+                <div className="w-9 h-9 bg-primary/10 dark:bg-accent/20 rounded-xl flex items-center justify-center text-primary dark:text-accent text-sm">💪</div>
                 <div className="flex-1">
                   <div className="text-sm font-semibold text-primary">{name}</div>
                   <div className="text-xs text-text-muted">{sub}</div>
@@ -118,9 +130,9 @@ export default function Profile() {
           <h3 className="font-bold text-primary text-sm mb-3">Performance Matrix</h3>
           <ResponsiveContainer width="100%" height={180}>
             <RadarChart data={radarData}>
-              <PolarGrid stroke="#e8f2ee" />
-              <PolarAngleAxis dataKey="subject" tick={{ fontSize: 9, fill: '#8aaba0' }} />
-              <Radar dataKey="A" stroke="#0D3B2E" fill="#0D3B2E" fillOpacity={0.2} strokeWidth={2} />
+              <PolarGrid stroke="#e8f2ee" className="dark:opacity-10" />
+              <PolarAngleAxis dataKey="subject" tick={{ fontSize: 9, fill: '#8aaba0' }} className="dark:!fill-white/80" />
+              <Radar dataKey="A" stroke="#0D3B2E" fill="#0D3B2E" fillOpacity={0.2} strokeWidth={2} className="dark:!stroke-accent dark:!fill-accent" />
             </RadarChart>
           </ResponsiveContainer>
           <div className="space-y-2 mt-2">
@@ -166,7 +178,7 @@ export default function Profile() {
       </div>
 
       {/* Elite Status Toast */}
-      <div className="fixed bottom-6 left-64 ml-6 bg-white rounded-2xl shadow-xl border border-green-50 p-4 w-64">
+      <div className="fixed bottom-6 left-64 ml-6 bg-white dark:bg-[#0D3B2E] rounded-2xl shadow-xl border border-green-50 dark:border-white/10 p-4 w-64 ring-1 ring-black/5 dark:ring-white/5">
         <div className="flex items-center gap-2 mb-2">
           <span className="w-8 h-8 bg-accent/20 rounded-xl flex items-center justify-center text-accent text-base">◈</span>
           <div className="font-semibold text-primary text-sm">Elite Status</div>

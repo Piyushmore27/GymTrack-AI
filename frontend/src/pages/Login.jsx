@@ -92,11 +92,11 @@ export default function Login() {
             <div className="grid grid-cols-2 gap-3">
               <button type="button"
                 className="flex items-center justify-center gap-2 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-sm font-medium text-primary border border-gray-100 transition-all">
-                <span className="text-base">🔵</span> Google
+                <span className="text-base"></span> Google
               </button>
               <button type="button"
                 className="flex items-center justify-center gap-2 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-sm font-medium text-primary border border-gray-100 transition-all">
-                <span className="text-base">🍎</span> Apple
+                <span className="text-base"></span> Apple
               </button>
             </div>
 
