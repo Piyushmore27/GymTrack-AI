@@ -10,10 +10,30 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showPulse, setShowPulse] = useState(false);
+  const [pulseData, setPulseData] = useState({ sleep: 7, energy: 5, soreness: 2 });
 
   useEffect(() => {
-    api.get('/analytics/dashboard').then(r => setData(r.data)).finally(() => setLoading(false));
+    api.get('/analytics/dashboard').then(r => {
+      setData(r.data);
+      // Show pulse if no session today and not already checked in this browser session
+      if (!r.data.todaySession && !sessionStorage.getItem('pulse_checked')) {
+        setShowPulse(true);
+      }
+    }).finally(() => setLoading(false));
   }, []);
+
+  const submitPulse = async () => {
+    try {
+      await api.post('/analytics/pulse', pulseData);
+      sessionStorage.setItem('pulse_checked', 'true');
+      setShowPulse(false);
+      // Refresh dashboard to show "Readiness"
+      api.get('/analytics/dashboard').then(r => setData(r.data));
+    } catch (err) {
+      setShowPulse(false);
+    }
+  };
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
@@ -202,6 +222,107 @@ export default function Dashboard() {
           </button>
         </div>
       </div>
+      {/* Quick Sync Floating Card */}
+      {!sessionStorage.getItem('sync_done') && (
+        <div className={`fixed bottom-8 right-8 z-50 transition-all duration-500 ease-in-out ${showPulse ? 'w-[400px] h-auto' : 'w-48 h-16'}`}>
+          {!showPulse ? (
+            <button 
+              onClick={() => setShowPulse(true)}
+              className="w-full h-full bg-primary text-white rounded-2xl shadow-2xl flex items-center justify-between px-4 hover:scale-105 transition-transform border border-accent/20 group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-accent/20 rounded-lg flex items-center justify-center animate-pulse">
+                  <Activity size={16} className="text-accent" />
+                </div>
+                <span className="text-xs font-bold font-display uppercase tracking-wider">Sync Biology</span>
+              </div>
+              <Zap size={14} className="text-accent group-hover:rotate-12 transition-transform" />
+            </button>
+          ) : (
+            <div className="bg-white/80 backdrop-blur-2xl rounded-[2rem] p-8 shadow-[0_20px_50px_rgba(13,59,46,0.15)] border border-green-50 animate-slide-up overflow-y-auto max-h-[85vh]">
+              <div className="flex justify-between items-start mb-6">
+                <div>
+                  <h2 className="text-xl font-bold text-primary dark:text-primary font-display">Daily Intelligence</h2>
+                  <p className="text-[10px] text-text-muted uppercase font-bold tracking-widest mt-1">Syncing biological data...</p>
+                </div>
+                <button onClick={() => setShowPulse(false)} className="text-text-muted hover:text-primary">✕</button>
+              </div>
+
+              <div className="space-y-5">
+                {/* Diet Section */}
+                <div>
+                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest block mb-2">Nutrition Log</label>
+                  <textarea 
+                    placeholder="Woke up with black coffee, lunch was grilled chicken and quinoa..."
+                    className="w-full bg-surface border border-green-50 rounded-xl p-3 text-xs focus:ring-1 focus:ring-accent outline-none min-h-[60px]"
+                    onChange={e => setPulseData({...pulseData, diet: e.target.value})}
+                  />
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="text-[10px] text-text-muted">Protein Intake:</span>
+                    <input type="number" placeholder="0" className="w-16 bg-surface border border-green-50 rounded-lg px-2 py-1 text-xs outline-none" 
+                      onChange={e => setPulseData({...pulseData, protein: e.target.value})}/>
+                    <span className="text-[10px] text-text-muted">grams</span>
+                  </div>
+                </div>
+
+                {/* Gym Section */}
+                <div>
+                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest block mb-2">Session Intensity</label>
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    <div className="bg-surface p-3 rounded-xl border border-green-50">
+                      <div className="text-[9px] text-text-muted mb-1">Gym Time</div>
+                      <input type="number" placeholder="Min" className="w-full bg-transparent text-sm font-bold text-primary outline-none" 
+                        onChange={e => setPulseData({...pulseData, gymTime: e.target.value})}/>
+                    </div>
+                    <div className="bg-surface p-3 rounded-xl border border-green-50">
+                      <div className="text-[9px] text-text-muted mb-1">Cardio</div>
+                      <input type="number" placeholder="Min" className="w-full bg-transparent text-sm font-bold text-primary outline-none" 
+                        onChange={e => setPulseData({...pulseData, cardio: e.target.value})}/>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-1.5 flex-wrap">
+                    {['Chest', 'Back', 'Legs', 'Shoulders', 'Biceps', 'Triceps'].map(muscle => (
+                      <button 
+                        key={muscle}
+                        onClick={() => {
+                          const current = pulseData.muscles || [];
+                          const updated = current.includes(muscle) ? current.filter(m => m !== muscle) : [...current, muscle];
+                          setPulseData({...pulseData, muscles: updated});
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-[10px] font-bold border transition-all ${pulseData.muscles?.includes(muscle) ? 'bg-primary text-white border-primary' : 'bg-surface text-text-muted border-green-50'}`}
+                      >
+                        {muscle}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Sleep/Energy (Pulse Data) */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-primary/5 p-3 rounded-xl border border-primary/10">
+                    <div className="text-[9px] text-primary font-bold mb-1">Sleep (Hrs)</div>
+                    <input type="range" min="3" max="12" step="0.5" className="w-full accent-accent" 
+                      onChange={e => setPulseData({...pulseData, sleep: e.target.value})}/>
+                  </div>
+                  <div className="bg-accent/5 p-3 rounded-xl border border-accent/10">
+                    <div className="text-[9px] text-accent font-bold mb-1">Energy Log</div>
+                    <input type="range" min="1" max="10" className="w-full accent-primary" 
+                      onChange={e => setPulseData({...pulseData, energy: e.target.value})}/>
+                  </div>
+                </div>
+
+                <button onClick={() => {
+                  sessionStorage.setItem('sync_done', 'true');
+                  submitPulse();
+                }} className="w-full bg-primary text-white py-4 rounded-2xl font-bold text-xs shadow-xl hover:bg-primary/95 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                  LOG BIOLOGICAL STATE
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
