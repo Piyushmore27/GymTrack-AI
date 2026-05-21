@@ -1,1 +1,88 @@
-[]
+[
+  {
+    "id": "86f59b38-a06f-4735-9974-3acfe262bcd4",
+    "userId": "d3d198b2-2132-4161-af5e-45c2d12fd5a8",
+    "date": "2026-04-19",
+    "meals": {
+      "breakfast": {
+        "name": "Protein Oats with Berries",
+        "calories": 420,
+        "protein": 35,
+        "carbs": 55,
+        "fats": 8,
+        "time": "08:00 AM"
+      },
+      "lunch": {
+        "name": "Grilled Chicken Quinoa Salad",
+        "calories": 520,
+        "protein": 48,
+        "carbs": 42,
+        "fats": 12,
+        "time": "01:30 PM"
+      },
+      "dinner": {
+        "name": "Salmon with Roasted Asparagus",
+        "calories": 580,
+        "protein": 52,
+        "carbs": 22,
+        "fats": 28,
+        "time": "07:00 PM"
+      }
+    },
+    "hydration": {
+      "current": 2.4,
+      "goal": 3.5
+    },
+    "calorieGoal": 2800,
+    "logged": {
+      "breakfast": true,
+      "lunch": true,
+      "dinner": true
+    },
+    "createdAt": "2026-04-19T18:11:09.895Z",
+    "updatedAt": "2026-04-19T18:11:13.180Z"
+  },
+  {
+    "id": "14c5f1ce-036b-4421-b275-9beaa3e1895d",
+    "userId": "aa9b22d8-d6d5-46cf-a4d9-e06b8ecc2a3f",
+    "date": "2026-05-21",
+    "meals": {
+      "breakfast": {
+        "name": "Protein Oats with Berries",
+        "calories": 420,
+        "protein": 35,
+        "carbs": 55,
+        "fats": 8,
+        "time": "08:00 AM"
+      },
+      "lunch": {
+        "name": "Grilled Chicken Quinoa Salad",
+        "calories": 520,
+        "protein": 48,
+        "carbs": 42,
+        "fats": 12,
+        "time": "01:30 PM"
+      },
+      "dinner": {
+        "name": "Salmon with Roasted Asparagus",
+        "calories": 580,
+        "protein": 52,
+        "carbs": 22,
+        "fats": 28,
+        "time": "07:00 PM"
+      }
+    },
+    "hydration": {
+      "current": 2.4,
+      "goal": 3.5
+    },
+    "calorieGoal": 2800,
+    "logged": {
+      "breakfast": true,
+      "lunch": true,
+      "dinner": false
+    },
+    "createdAt": "2026-05-21T12:24:13.378Z",
+    "updatedAt": "2026-05-21T12:24:13.378Z"
+  }
+]

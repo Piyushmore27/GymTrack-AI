@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { Send, Mic, Brain } from 'lucide-react';
-
+import api from '../utils/api';
 const SUGGESTIONS = ['Muscle Plan', 'Fat Loss Diet', 'Injury-Safe Tips', 'Recovery Protocol', 'PR Strategy'];
 
 const INITIAL_MESSAGES = [
   { role: 'user', content: "Ready for today's legs. I'm feeling a bit of lower back soreness after those heavy rows yesterday. How should we adjust?" },
-  {
+  {   
     role: 'assistant',
     content: "Noted on the back soreness. We'll shift the loading parameters to minimize axial compression while maximizing quad output.",
     cards: [

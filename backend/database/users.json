@@ -118,5 +118,53 @@
     },
     "createdAt": "2026-04-16T13:03:55.403Z",
     "updatedAt": "2026-04-16T13:03:55.403Z"
+  },
+  {
+    "id": "d3d198b2-2132-4161-af5e-45c2d12fd5a8",
+    "name": "Prakash Gupta",
+    "email": "prakash@gmail.com",
+    "password": "$2a$10$fUoWyTR6tNG8bJDakXrRR.j6t1URGS2NyXcRAkP/SacCk4aUKs47W",
+    "primaryObjective": "Build Muscle",
+    "level": 1,
+    "xp": 87,
+    "streak": 2,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-04-19T17:54:40.456Z",
+    "updatedAt": "2026-04-19T18:10:16.634Z"
+  },
+  {
+    "id": "aa9b22d8-d6d5-46cf-a4d9-e06b8ecc2a3f",
+    "name": "Ansh",
+    "email": "ansh@gmail.com",
+    "password": "$2a$10$Iz7NEvGo0K3nv/0W8vRyyuEn6FieR5sKGvA3tyDbmcMTGJoRXTF66",
+    "primaryObjective": "Build Muscle",
+    "level": 1,
+    "xp": 0,
+    "streak": 0,
+    "height": 175,
+    "weight": 75,
+    "bodyFat": 15,
+    "muscleMass": 35,
+    "metabolicAge": 25,
+    "tier": "Standard",
+    "achievements": [],
+    "personalBests": {
+      "backSquat": 0,
+      "benchPress": 0,
+      "deadlift": 0
+    },
+    "createdAt": "2026-05-21T12:20:43.534Z",
+    "updatedAt": "2026-05-21T12:20:43.534Z"
   }
 ]

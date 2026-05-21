@@ -20,8 +20,10 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
+    console.log("calling api...")
     const res = await api.post('/auth/login', { email, password });
     localStorage.setItem('lumina_token', res.data.token);
+    console.log("token is set"); 
     setUser(res.data.user);
     return res.data;
   };

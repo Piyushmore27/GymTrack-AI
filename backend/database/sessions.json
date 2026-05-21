@@ -1,1 +1,117 @@
-[]
+[
+  {
+    "id": "e8fbafad-7320-42bd-b946-d48b17db4d12",
+    "userId": "d3d198b2-2132-4161-af5e-45c2d12fd5a8",
+    "workoutId": "w1",
+    "workoutName": "Lower Body Hypertrophy",
+    "exercises": [
+      {
+        "name": "Barbell Back Squat",
+        "sets": 5,
+        "reps": "4-6",
+        "muscles": [
+          "Quadriceps",
+          "Glutes",
+          "Core"
+        ]
+      },
+      {
+        "name": "Romanian Deadlift",
+        "sets": 4,
+        "reps": "8-10",
+        "muscles": [
+          "Hamstrings",
+          "Erector Spinae"
+        ]
+      },
+      {
+        "name": "Leg Extension",
+        "sets": 3,
+        "reps": "12-15",
+        "muscles": [
+          "Quadriceps"
+        ]
+      },
+      {
+        "name": "Lying Leg Curls",
+        "sets": 3,
+        "reps": "12-15",
+        "muscles": [
+          "Hamstrings"
+        ]
+      },
+      {
+        "name": "Calf Raises",
+        "sets": 4,
+        "reps": "15-20",
+        "muscles": [
+          "Calves"
+        ]
+      }
+    ],
+    "duration": 0,
+    "caloriesBurned": 450,
+    "volume": 4250,
+    "intensity": 82,
+    "date": "2026-04-19T18:10:07.844Z",
+    "createdAt": "2026-04-19T18:10:07.845Z",
+    "updatedAt": "2026-04-19T18:10:07.845Z"
+  },
+  {
+    "id": "dc4d9697-65e2-47cd-a413-1bb7932ace86",
+    "userId": "d3d198b2-2132-4161-af5e-45c2d12fd5a8",
+    "workoutId": "w2",
+    "workoutName": "Heavy Push Session",
+    "exercises": [
+      {
+        "name": "Barbell Bench Press",
+        "sets": 5,
+        "reps": "3-5",
+        "muscles": [
+          "Chest",
+          "Triceps",
+          "Shoulders"
+        ]
+      },
+      {
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "reps": "8-10",
+        "muscles": [
+          "Upper Chest"
+        ]
+      },
+      {
+        "name": "Cable Flyes",
+        "sets": 3,
+        "reps": "12-15",
+        "muscles": [
+          "Chest"
+        ]
+      },
+      {
+        "name": "Tricep Dips",
+        "sets": 3,
+        "reps": "10-12",
+        "muscles": [
+          "Triceps"
+        ]
+      },
+      {
+        "name": "Overhead Press",
+        "sets": 4,
+        "reps": "6-8",
+        "muscles": [
+          "Shoulders"
+        ]
+      }
+    ],
+    "duration": 0,
+    "caloriesBurned": 420,
+    "volume": 4250,
+    "intensity": 82,
+    "date": "2026-04-19T18:10:16.623Z",
+    "createdAt": "2026-04-19T18:10:16.632Z",
+    "updatedAt": "2026-04-19T18:10:16.632Z"
+  }
+]
