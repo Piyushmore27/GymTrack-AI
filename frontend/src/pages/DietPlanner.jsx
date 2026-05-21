@@ -57,12 +57,12 @@ export default function DietPlanner() {
                 <div key={label} className="flex flex-col items-center gap-2">
                   <div className={`relative ${large ? 'w-20 h-20' : 'w-14 h-14'}`}>
                     <svg className="w-full h-full -rotate-90" viewBox="0 0 60 60">
-                      <circle cx="30" cy="30" r="25" fill="none" stroke="#e8f2ee" strokeWidth="6" />
+                      <circle cx="30" cy="30" r="25" fill="none" stroke="#e8f2ee" strokeWidth="6" className="dark:stroke-white/5" />
                       <circle cx="30" cy="30" r="25" fill="none" stroke={color} strokeWidth="6"
-                        strokeDasharray={`${2 * Math.PI * 25 * pct / 100} 999`} strokeLinecap="round" />
+                        strokeDasharray={`${2 * Math.PI * 25 * pct / 100} 999`} strokeLinecap="round" className="dark:!stroke-accent" />
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className={`font-bold text-primary ${large ? 'text-base' : 'text-sm'}`}>{pct}%</span>
+                      <span className={`font-bold text-primary dark:text-white ${large ? 'text-base' : 'text-sm'}`}>{pct}%</span>
                     </div>
                   </div>
                   <span className="text-[10px] text-text-muted uppercase tracking-wider">{label}</span>
@@ -72,17 +72,17 @@ export default function DietPlanner() {
           </div>
 
           {/* Calorie Balance */}
-          <div className="bg-primary rounded-2xl p-5 text-white">
+          <div className="card bg-accent/5 border-accent/20">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-semibold text-white/70">Calorie Balance</h3>
+              <h3 className="text-sm font-bold text-primary opacity-70 uppercase tracking-widest">Calorie Balance</h3>
               <span className="text-accent text-sm">⚡</span>
             </div>
-            <div className="text-4xl font-bold font-display mb-1">
+            <div className="text-4xl font-bold font-display mb-1 text-primary">
               {(data?.caloriesConsumed && data?.caloriesBurned)
                 ? (data.caloriesBurned - data.caloriesConsumed).toLocaleString()
                 : '1,420'}
             </div>
-            <p className="text-xs text-white/50 mb-5">kcal remaining today</p>
+            <p className="text-xs text-text-muted mb-5 font-medium">kcal remaining today</p>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
                 { label: 'In', value: data?.caloriesConsumed || 840 },
@@ -90,8 +90,8 @@ export default function DietPlanner() {
                 { label: 'Net', value: -(data?.caloriesBurned - data?.caloriesConsumed || 1420) },
               ].map(({ label, value }) => (
                 <div key={label}>
-                  <div className="text-[10px] text-white/50 uppercase">{label}</div>
-                  <div className="font-bold text-sm">{Math.abs(value).toLocaleString()}</div>
+                  <div className="text-[10px] text-text-muted uppercase font-bold tracking-tighter">{label}</div>
+                  <div className="font-bold text-sm text-primary">{Math.abs(value).toLocaleString()}</div>
                 </div>
               ))}
             </div>
@@ -109,12 +109,12 @@ export default function DietPlanner() {
           <div className="flex justify-center mb-4">
             <div className="relative w-28 h-28">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#e8f2ee" strokeWidth="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#e8f2ee" strokeWidth="8" className="dark:stroke-white/5" />
                 <circle cx="50" cy="50" r="42" fill="none" stroke="#00C896" strokeWidth="8"
                   strokeDasharray={`${2 * Math.PI * 42 * hydrationPct / 100} 999`} strokeLinecap="round" />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-2xl font-bold text-primary font-display">{hydrationPct}%</span>
+                <span className="text-2xl font-bold text-primary dark:text-white font-display">{hydrationPct}%</span>
               </div>
             </div>
           </div>
@@ -129,10 +129,10 @@ export default function DietPlanner() {
               <Plus size={14} className="text-text-muted" />
             </button>
           </div>
-          <div className="bg-primary rounded-xl p-3">
+          <div className="card bg-primary/5 border-primary/10 p-3 mt-4">
             <div className="flex items-center gap-2">
-              <Info size={12} className="text-accent flex-shrink-0" />
-              <p className="text-xs text-white/80">You need more protein to recover from yesterday's heavy session.</p>
+              <Info size={12} className="text-primary flex-shrink-0" />
+              <p className="text-xs text-primary/70 font-medium">You need more protein to recover from yesterday's heavy session.</p>
             </div>
           </div>
         </div>
@@ -153,20 +153,20 @@ export default function DietPlanner() {
               { type: 'lunch', time: '01:30 PM', label: 'LUNCH', name: data?.meals?.lunch?.name || 'Grilled Chicken Quinoa Salad', swap: 'Seared Tofu if going plant-based today.', logged: data?.logged?.lunch },
               { type: 'dinner', time: '07:00 PM', label: 'DINNER', name: data?.meals?.dinner?.name || 'Salmon with Roasted Asparagus', swap: null, logged: data?.logged?.dinner },
             ].map(({ type, time, label, name, swap, logged }) => (
-              <div key={type} className={`flex items-start gap-4 pb-4 border-b border-gray-50 last:border-0 last:pb-0 ${!logged ? 'opacity-60' : ''}`}>
+              <div key={type} className={`flex items-start gap-4 pb-4 border-b border-gray-50 dark:border-white/5 last:border-0 last:pb-0 ${!logged ? 'opacity-60' : ''}`}>
                 <div className="flex flex-col items-center gap-1 flex-shrink-0">
-                  <div className={`w-3 h-3 rounded-full ${logged ? 'bg-accent' : 'border-2 border-gray-200'}`} />
-                  <div className="text-[10px] text-text-muted text-right">
+                  <div className={`w-3 h-3 rounded-full ${logged ? 'bg-accent' : 'border-2 border-gray-200 dark:border-white/10'}`} />
+                  <div className="text-[10px] text-text-muted dark:text-white/40 text-right">
                     <div>{time}</div>
                     <div className="font-semibold uppercase text-[9px] tracking-wider">{label}</div>
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h4 className={`font-semibold text-sm ${logged ? 'text-primary' : 'text-text-muted'}`}>{name}</h4>
+                  <h4 className={`font-semibold text-sm ${logged ? 'text-primary dark:text-white' : 'text-text-muted dark:text-white/40'}`}>{name}</h4>
                   {swap && (
-                    <div className="flex items-center gap-2 mt-2 bg-surface rounded-xl px-3 py-2">
+                    <div className="flex items-center gap-2 mt-2 bg-surface dark:bg-white/5 rounded-xl px-3 py-2">
                       <span className="text-accent text-xs">✦</span>
-                      <span className="text-xs text-text-muted">Smart Swap: <span className="text-accent font-medium">{swap.split(' for ')[0]}</span> {swap.includes(' for ') ? `for ${swap.split(' for ')[1]}` : ''}</span>
+                      <span className="text-xs text-text-muted dark:text-white/40">Smart Swap: <span className="text-accent font-medium">{swap.split(' for ')[0]}</span> {swap.includes(' for ') ? `for ${swap.split(' for ')[1]}` : ''}</span>
                     </div>
                   )}
                 </div>

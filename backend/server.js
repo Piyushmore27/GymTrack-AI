@@ -10,7 +10,7 @@ import coachRoutes from './routes/coach.js';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+app.use(cors({ origin: 'http://localhost:6001', credentials: true }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);

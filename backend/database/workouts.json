@@ -1,1 +1,66 @@
-[]
+[
+  {
+    "id": "w1",
+    "name": "Lower Body Hypertrophy",
+    "duration": 75,
+    "level": "Advanced",
+    "calories": 450,
+    "isFeatured": true,
+    "category": "Legs",
+    "exercises": [
+      { "name": "Conventional Deadlift", "sets": 5, "reps": 5, "muscles": ["Back", "Hamstrings", "Glutes"] },
+      { "name": "Leg Extensions", "sets": 3, "reps": 12, "muscles": ["Quads"] },
+      { "name": "Leg Press", "sets": 4, "reps": 10, "muscles": ["Quads", "Glutes"] }
+    ]
+  },
+  {
+    "id": "w2",
+    "name": "Heavy Push Session",
+    "duration": 60,
+    "level": "Intermediate",
+    "calories": 380,
+    "category": "Push",
+    "exercises": [
+      { "name": "Bench Press", "sets": 4, "reps": 8, "muscles": ["Chest", "Triceps"] },
+      { "name": "Overhead Press", "sets": 3, "reps": 10, "muscles": ["Shoulders"] },
+      { "name": "Lateral Raises", "sets": 4, "reps": 15, "muscles": ["Shoulders"] }
+    ]
+  },
+  {
+    "id": "w3",
+    "name": "Pull Day Elite",
+    "duration": 65,
+    "level": "Advanced",
+    "calories": 410,
+    "category": "Pull",
+    "exercises": [
+      { "name": "Weighted Pull-ups", "sets": 4, "reps": 6, "muscles": ["Back", "Biceps"] },
+      { "name": "Barbell Row", "sets": 4, "reps": 10, "muscles": ["Back"] },
+      { "name": "Face Pulls", "sets": 3, "reps": 15, "muscles": ["Back", "Shoulders"] }
+    ]
+  },
+  {
+    "id": "w4",
+    "name": "Upper Body Power",
+    "duration": 50,
+    "level": "Intermediate",
+    "calories": 320,
+    "category": "Upper",
+    "exercises": [
+      { "name": "Incline DB Press", "sets": 3, "reps": 10, "muscles": ["Chest", "Shoulders"] },
+      { "name": "Lat Pulldown", "sets": 3, "reps": 12, "muscles": ["Back"] }
+    ]
+  },
+  {
+    "id": "w5",
+    "name": "Core & Cardio Blast",
+    "duration": 45,
+    "level": "Beginner",
+    "calories": 500,
+    "category": "Cardio",
+    "exercises": [
+      { "name": "Plank", "sets": 3, "reps": 60, "muscles": ["Core"] },
+      { "name": "HIIT Sprints", "sets": 1, "reps": 20, "muscles": ["Full Body"] }
+    ]
+  }
+]

@@ -29,14 +29,15 @@ router.get('/today', authenticate, (req, res) => {
   let plan = db.findOne('diet_plans', { userId: req.user.id, date: today });
 
   if (!plan) {
+    const daySeed = new Date().getDate();
     plan = {
       id: uuidv4(),
       userId: req.user.id,
       date: today,
       meals: {
-        breakfast: defaultMeals.breakfast[0],
-        lunch: defaultMeals.lunch[0],
-        dinner: defaultMeals.dinner[0]
+        breakfast: defaultMeals.breakfast[daySeed % defaultMeals.breakfast.length],
+        lunch: defaultMeals.lunch[(daySeed + 1) % defaultMeals.lunch.length],
+        dinner: defaultMeals.dinner[(daySeed + 2) % defaultMeals.dinner.length]
       },
       hydration: { current: 2.4, goal: 3.5 },
       calorieGoal: 2800,

@@ -4,6 +4,7 @@ import { Filter, Clock, Zap, BarChart2, Play, Plus, CheckCircle } from 'lucide-r
 
 export default function Workouts() {
   const [workouts, setWorkouts] = useState([]);
+  const [filter, setFilter] = useState('All');
   const [activeSession, setActiveSession] = useState(null);
   const [timer, setTimer] = useState(0);
   const [running, setRunning] = useState(false);
@@ -52,10 +53,13 @@ export default function Workouts() {
     setCompletedExercises(prev => ({ ...prev, [name]: !prev[name] }));
   };
 
-  const featured = workouts.find(w => w.isFeatured) || workouts[0];
-  const rest = workouts.filter(w => !w.isFeatured).slice(0, 3);
+  const filteredWorkouts = workouts.filter(w => 
+    filter === 'All' || w.category?.toLowerCase() === filter.toLowerCase()
+  );
+  const featured = filteredWorkouts.find(w => w.isFeatured) || filteredWorkouts[0];
+  const rest = filteredWorkouts.filter(w => w.id !== featured?.id);
 
-  const gradients = ['from-green-900 to-green-700', 'from-slate-800 to-slate-600', 'from-emerald-900 to-teal-700'];
+  const gradients = ['from-green-100 to-green-50', 'from-blue-50 to-indigo-50', 'from-emerald-50 to-teal-50'];
 
   return (
     <div className="flex gap-6 animate-slide-up">
@@ -65,30 +69,34 @@ export default function Workouts() {
             <h1 className="text-2xl font-bold text-primary font-display">Workout Library</h1>
             <p className="text-text-muted text-sm">Explore 500+ curated movements and elite routines.</p>
           </div>
-          <button className="btn-outline text-sm flex items-center gap-2">
-            <Filter size={14} /> Filters
-          </button>
+          <div className="flex gap-2">
+            {['All', 'Push', 'Pull', 'Legs'].map(cat => (
+              <button key={cat} onClick={() => setFilter(cat)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${filter === cat ? 'bg-primary text-white border-primary' : 'bg-white text-text-muted border-gray-100 hover:border-primary/30 shadow-sm'}`}>
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Featured */}
         {featured && (
-          <div className={`relative bg-gradient-to-br ${gradients[0]} rounded-2xl overflow-hidden mb-6 h-56`}>
-            <div className="absolute inset-0 bg-black/20" />
+          <div className={`relative bg-gradient-to-br ${gradients[0]} rounded-2xl overflow-hidden mb-6 h-56 border border-green-100 shadow-sm`}>
             <div className="relative z-10 p-8 h-full flex flex-col justify-between">
               <div>
-                <span className="badge bg-accent/20 text-accent text-[10px] uppercase tracking-widest mb-3 inline-block">
+                <span className="badge bg-green-200 text-primary text-[10px] uppercase tracking-widest mb-3 inline-block">
                   Featured AI Routine
                 </span>
-                <h2 className="text-3xl font-bold text-white font-display">{featured.name}</h2>
-                <div className="flex items-center gap-4 mt-2 text-white/70 text-sm">
+                <h2 className="text-3xl font-bold text-primary font-display">{featured.name}</h2>
+                <div className="flex items-center gap-4 mt-2 text-[#4a7a6a] text-sm font-medium">
                   <span className="flex items-center gap-1"><Clock size={12} /> {featured.duration} min</span>
                   <span className="flex items-center gap-1"><BarChart2 size={12} /> {featured.level}</span>
                   <span className="flex items-center gap-1"><Zap size={12} /> {featured.calories} kcal</span>
                 </div>
               </div>
               <button onClick={() => startSession(featured)}
-                className="self-start bg-white text-primary px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-gray-50 transition-all flex items-center gap-2">
-                <Play size={14} /> Start Workout
+                className="self-start btn-primary px-8 py-3 rounded-xl font-bold text-sm shadow-xl shadow-primary/20 flex items-center gap-2">
+                <Play size={14} fill="currentColor" /> Start Workout
               </button>
             </div>
           </div>
@@ -97,25 +105,24 @@ export default function Workouts() {
         {/* Cards */}
         <div className="grid grid-cols-3 gap-4">
           {rest.map((w, i) => (
-            <div key={w.id} className={`relative bg-gradient-to-br ${gradients[(i + 1) % gradients.length]} rounded-2xl overflow-hidden h-52`}>
-              <div className="absolute inset-0 bg-black/30" />
+            <div key={w.id} className={`relative bg-gradient-to-br ${gradients[(i + 1) % gradients.length]} rounded-2xl overflow-hidden h-52 border border-gray-100 shadow-sm hover:shadow-md transition-all group`}>
               <div className="absolute top-3 left-3 z-10">
-                <span className="badge bg-white/20 text-white text-[10px] uppercase">{w.category}</span>
+                <span className="badge bg-white/60 text-primary text-[10px] uppercase backdrop-blur-sm">{w.category}</span>
               </div>
               <div className="relative z-10 p-5 h-full flex flex-col justify-end">
-                <h3 className="text-white font-bold text-base font-display">{w.name}</h3>
-                <p className="text-white/60 text-xs mb-3">{w.exercises?.[0]?.muscles?.join(', ')}</p>
+                <h3 className="text-primary font-bold text-lg font-display">{w.name}</h3>
+                <p className="text-[#4a7a6a] text-xs mb-3">{w.exercises?.[0]?.muscles?.join(', ')}</p>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-white/60 text-[10px] uppercase tracking-wider">Last Heavy Set</div>
+                    <div className="text-[#4a7a6a] text-[10px] uppercase tracking-wider font-semibold">Last Heavy Set</div>
                     <div className="text-accent font-bold text-sm">
                       {w.exercises?.[0]?.name?.includes('Squat') ? '140kg × 5' :
                        w.exercises?.[0]?.name?.includes('Deadlift') ? '180kg × 3' : '85kg × 12'}
                     </div>
                   </div>
                   <button onClick={() => startSession(w)}
-                    className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-all">
-                    <Plus size={14} />
+                    className="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-lg scale-90 group-hover:scale-100">
+                    <Plus size={18} />
                   </button>
                 </div>
               </div>
@@ -182,25 +189,25 @@ export default function Workouts() {
         </div>
 
         {/* AI Performance Lab */}
-        <div className="bg-primary rounded-2xl p-5 text-white">
+        <div className="card bg-primary/5 border-primary/10">
           <div className="flex items-center gap-2 mb-4">
             <Zap size={14} className="text-accent" />
-            <h3 className="font-semibold text-sm">AI Performance Lab</h3>
+            <h3 className="font-bold text-sm text-primary">AI Performance Lab</h3>
           </div>
           <div className="space-y-4">
             <div>
-              <div className="text-[10px] uppercase tracking-widest text-white/50 mb-1.5">Form Analysis Tip</div>
-              <p className="text-xs text-white/80 leading-relaxed italic">
+              <div className="text-[10px] uppercase tracking-widest text-[#4a7a6a] font-bold mb-1.5">Form Analysis Tip</div>
+              <p className="text-xs text-primary/70 leading-relaxed italic">
                 "Detected slight forward heel lift on Squat Set 2. Focus on driving weight through the mid-foot to maximize posterior chain engagement."
               </p>
             </div>
-            <div className="border-t border-white/10 pt-3">
-              <div className="text-[10px] uppercase tracking-widest text-white/50 mb-1.5">PR Tracker</div>
+            <div className="border-t border-primary/10 pt-3">
+              <div className="text-[10px] uppercase tracking-widest text-[#4a7a6a] font-bold mb-1.5">PR Tracker</div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-white/70">Current Deadlift Max</span>
+                <span className="text-xs text-primary/60 font-medium">Current Deadlift Max</span>
                 <span className="font-bold text-accent">215 kg</span>
               </div>
-              <div className="text-[10px] text-white/40 mt-1">Estimated +1kg from last analysis</div>
+              <div className="text-[10px] text-[#4a7a6a]/40 mt-1 font-medium">Estimated +1kg from last analysis</div>
             </div>
           </div>
         </div>

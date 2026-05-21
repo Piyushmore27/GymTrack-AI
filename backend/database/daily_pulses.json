@@ -1,0 +1,22 @@
+[
+  {
+    "userId": "aa6874a2-52f5-4213-af02-24f747151ab2",
+    "date": "2026-04-21",
+    "sleep": 5,
+    "energy": 5,
+    "soreness": 2,
+    "readinessScore": 55,
+    "createdAt": "2026-04-21T12:45:21.465Z",
+    "updatedAt": "2026-04-21T12:45:21.465Z"
+  },
+  {
+    "userId": "aa6874a2-52f5-4213-af02-24f747151ab2",
+    "date": "2026-04-21",
+    "sleep": "12",
+    "energy": 5,
+    "soreness": 2,
+    "readinessScore": 90,
+    "createdAt": "2026-04-21T13:01:17.435Z",
+    "updatedAt": "2026-04-21T13:01:17.435Z"
+  }
+]

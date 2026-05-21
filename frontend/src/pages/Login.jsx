@@ -92,6 +92,7 @@ export default function Login() {
             <div className="grid grid-cols-2 gap-3">
               <button type="button"
                 className="flex items-center justify-center gap-2 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-sm font-medium text-primary border border-gray-100 transition-all">
+<<<<<<< HEAD
                 <span className="text-base"><svg width="16" height="16  " viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path opacity="0.987" fill-rule="evenodd" clip-rule="evenodd" d="M5.95924 0.06075C6.68424 -0.02025 7.11324 -0.02025 7.89224 0.06075C9.27118 0.264845 10.5495 0.902235 11.5422 1.88075C10.8714 2.51489 10.2093 3.15828 9.55624 3.81075C8.30558 2.75075 6.90958 2.50608 5.36824 3.07675C4.23758 3.59675 3.45024 4.43942 3.00624 5.60475C2.28068 5.06458 1.56457 4.51183 0.858242 3.94675C0.809155 3.92091 0.75309 3.91145 0.698242 3.91975C1.82024 1.75642 3.57358 0.46975 5.95824 0.05975" fill="#F44336"/>
 <path opacity="0.997" fill-rule="evenodd" clip-rule="evenodd" d="M0.696252 3.91975C0.752919 3.91109 0.806586 3.92009 0.857252 3.94675C1.56358 4.51183 2.27969 5.06458 3.00525 5.60475C2.89108 6.05881 2.8191 6.52245 2.79025 6.98975C2.81492 7.44175 2.88659 7.88542 3.00525 8.32075L0.750252 10.1158C-0.231748 8.06375 -0.249748 5.99842 0.696252 3.91975Z" fill="#FFC107"/>
@@ -106,6 +107,13 @@ export default function Login() {
 <path d="M12.6371 17.28C11.6571 18.23 10.5871 18.08 9.55708 17.63C8.46708 17.17 7.46708 17.15 6.31708 17.63C4.87708 18.25 4.11708 18.07 3.25708 17.28C-1.62292 12.25 -0.902922 4.59 4.63708 4.31C5.98708 4.38 6.92708 5.05 7.71708 5.11C8.89708 4.87 10.0271 4.18 11.2871 4.27C12.7971 4.39 13.9371 4.99 14.6871 6.07C11.5671 7.94 12.3071 12.05 15.1671 13.2C14.5971 14.7 13.8571 16.19 12.6271 17.29L12.6371 17.28ZM7.61708 4.25C7.46708 2.02 9.27708 0.18 11.3571 0C11.6471 2.58 9.01708 4.5 7.61708 4.25Z" fill="black"/>
 </svg>
 </span> 
+=======
+                <span className="text-base"></span> Google
+              </button>
+              <button type="button"
+                className="flex items-center justify-center gap-2 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl text-sm font-medium text-primary border border-gray-100 transition-all">
+                <span className="text-base"></span> Apple
+>>>>>>> 57f67bcef879ba9e134727a3a9c7ce7df33ce05b
               </button>
             </div>
 

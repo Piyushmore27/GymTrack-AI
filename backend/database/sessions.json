@@ -1,7 +1,12 @@
 [
   {
+<<<<<<< HEAD
     "id": "e8fbafad-7320-42bd-b946-d48b17db4d12",
     "userId": "d3d198b2-2132-4161-af5e-45c2d12fd5a8",
+=======
+    "id": "aa64c3ab-b419-405b-b8a4-208954ac58af",
+    "userId": "cc337690-665a-4d22-8674-dd52cff5e12d",
+>>>>>>> 57f67bcef879ba9e134727a3a9c7ce7df33ce05b
     "workoutId": "w1",
     "workoutName": "Lower Body Hypertrophy",
     "exercises": [
@@ -53,6 +58,7 @@
     "caloriesBurned": 450,
     "volume": 4250,
     "intensity": 82,
+<<<<<<< HEAD
     "date": "2026-04-19T18:10:07.844Z",
     "createdAt": "2026-04-19T18:10:07.845Z",
     "updatedAt": "2026-04-19T18:10:07.845Z"
@@ -103,15 +109,177 @@
         "reps": "6-8",
         "muscles": [
           "Shoulders"
+=======
+    "date": "2026-04-17T13:11:17.471Z",
+    "createdAt": "2026-04-17T13:11:17.471Z",
+    "updatedAt": "2026-04-17T13:11:17.471Z"
+  },
+  {
+    "id": "46bf4c17-4ac0-4bea-b168-b0974740e1a3",
+    "userId": "cc337690-665a-4d22-8674-dd52cff5e12d",
+    "workoutId": "w3",
+    "workoutName": "Pull Day Elite",
+    "exercises": [
+      {
+        "name": "Conventional Deadlift",
+        "sets": 5,
+        "reps": "3-5",
+        "muscles": [
+          "Hamstrings",
+          "Erector Spinae"
+        ]
+      },
+      {
+        "name": "Barbell Row",
+        "sets": 4,
+        "reps": "6-8",
+        "muscles": [
+          "Lats",
+          "Rhomboids"
+        ]
+      },
+      {
+        "name": "Pull-ups",
+        "sets": 4,
+        "reps": "8-10",
+        "muscles": [
+          "Lats",
+          "Biceps"
+        ]
+      },
+      {
+        "name": "Face Pulls",
+        "sets": 3,
+        "reps": "15-20",
+        "muscles": [
+          "Rear Deltoids"
+        ]
+      }
+    ],
+    "duration": 1,
+    "caloriesBurned": 380,
+    "volume": 4250,
+    "intensity": 82,
+    "date": "2026-04-17T13:12:34.317Z",
+    "createdAt": "2026-04-17T13:12:34.328Z",
+    "updatedAt": "2026-04-17T13:12:34.328Z"
+  },
+  {
+    "id": "335b32a8-dacf-4d85-b2f1-3afc7c3a3e0d",
+    "userId": "aa6874a2-52f5-4213-af02-24f747151ab2",
+    "workoutId": "w1",
+    "workoutName": "Lower Body Hypertrophy",
+    "exercises": [
+      {
+        "name": "Barbell Back Squat",
+        "sets": 5,
+        "reps": "4-6",
+        "muscles": [
+          "Quadriceps",
+          "Glutes",
+          "Core"
+        ]
+      },
+      {
+        "name": "Romanian Deadlift",
+        "sets": 4,
+        "reps": "8-10",
+        "muscles": [
+          "Hamstrings",
+          "Erector Spinae"
+        ]
+      },
+      {
+        "name": "Leg Extension",
+        "sets": 3,
+        "reps": "12-15",
+        "muscles": [
+          "Quadriceps"
+        ]
+      },
+      {
+        "name": "Lying Leg Curls",
+        "sets": 3,
+        "reps": "12-15",
+        "muscles": [
+          "Hamstrings"
+        ]
+      },
+      {
+        "name": "Calf Raises",
+        "sets": 4,
+        "reps": "15-20",
+        "muscles": [
+          "Calves"
+>>>>>>> 57f67bcef879ba9e134727a3a9c7ce7df33ce05b
         ]
       }
     ],
     "duration": 0,
+<<<<<<< HEAD
     "caloriesBurned": 420,
     "volume": 4250,
     "intensity": 82,
     "date": "2026-04-19T18:10:16.623Z",
     "createdAt": "2026-04-19T18:10:16.632Z",
     "updatedAt": "2026-04-19T18:10:16.632Z"
+=======
+    "caloriesBurned": 450,
+    "volume": 4250,
+    "intensity": 82,
+    "date": "2026-04-21T12:16:33.444Z",
+    "createdAt": "2026-04-21T12:16:33.444Z",
+    "updatedAt": "2026-04-21T12:16:33.444Z"
+  },
+  {
+    "id": "9a079e77-ea1b-4853-be3c-dc00c338fa50",
+    "userId": "aa6874a2-52f5-4213-af02-24f747151ab2",
+    "workoutId": "w3",
+    "workoutName": "Pull Day Elite",
+    "exercises": [
+      {
+        "name": "Conventional Deadlift",
+        "sets": 5,
+        "reps": "3-5",
+        "muscles": [
+          "Hamstrings",
+          "Erector Spinae"
+        ]
+      },
+      {
+        "name": "Barbell Row",
+        "sets": 4,
+        "reps": "6-8",
+        "muscles": [
+          "Lats",
+          "Rhomboids"
+        ]
+      },
+      {
+        "name": "Pull-ups",
+        "sets": 4,
+        "reps": "8-10",
+        "muscles": [
+          "Lats",
+          "Biceps"
+        ]
+      },
+      {
+        "name": "Face Pulls",
+        "sets": 3,
+        "reps": "15-20",
+        "muscles": [
+          "Rear Deltoids"
+        ]
+      }
+    ],
+    "duration": 0,
+    "caloriesBurned": 380,
+    "volume": 4250,
+    "intensity": 82,
+    "date": "2026-04-21T12:16:50.980Z",
+    "createdAt": "2026-04-21T12:16:50.986Z",
+    "updatedAt": "2026-04-21T12:16:50.986Z"
+>>>>>>> 57f67bcef879ba9e134727a3a9c7ce7df33ce05b
   }
 ]
